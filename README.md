@@ -67,6 +67,47 @@ The command prints a JSON summary:
 }
 ```
 
+## Example run
+
+A real 60-second clip, 140 BPM:
+
+```
+$ node fetch.mjs "https://v.douyin.com/xxxxxxx/" --tag my-track
+
+~/Desktop/音乐/素材/2026-11-22_my-track_1m00s/
+├── 01_原始音轨_1m00s.m4a          359 KB
+├── 02_音频_320k_1m00s.mp3        2.4 MB
+├── 03_原视频_1m00s.mp4           1.5 MB
+├── 04_节拍_BPM_1m00s.json       3.6 KB
+└── 05_卡点表_BPM140_1m00s.csv   2.8 KB
+```
+
+The beat file:
+
+```json
+{
+ "bpm": 139.7,
+ "bpm_double": 279.3,
+ "duration": 60.03,
+ "beat_count": 140,
+ "beats": [0.116, 0.534, 0.975, 1.405, 1.834, "..."],
+ "downbeats": [0.116, 1.834, "..."]
+}
+```
+
+`bpm_double` is reported because half-time and double-time are genuinely ambiguous for a single-bar analysis — an editor usually knows which one to take.
+
+The cue sheet is what actually gets opened in the timeline:
+
+```csv
+序号,秒,时间码
+1,0.116,00:00.116
+2,0.534,00:00.534
+3,0.975,00:00.975
+```
+
+140 beats over 60.03 seconds works out to 2.33 beats/second, consistent with the 139.7 estimate.
+
 ## Limitations
 
 - Douyin audio is typically HE-AAC v2 at 50–64 kbps. The 320 kbps MP3 prevents *further* loss; it cannot add quality that was never there.

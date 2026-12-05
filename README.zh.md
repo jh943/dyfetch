@@ -55,6 +55,47 @@ node fetch.mjs "https://v.douyin.com/xxxxxxx/" --tag 我的曲子
 
 运行结束会打印一段 JSON：`url` / `title` / `duration` / `audioFromVideo` / `beat` / `dir` / `files[]`。
 
+## 实际跑一次
+
+一段真实的 60 秒素材，BPM 140：
+
+```
+$ node fetch.mjs "https://v.douyin.com/xxxxxxx/" --tag my-track
+
+~/Desktop/音乐/素材/2026-11-22_my-track_1m00s/
+├── 01_原始音轨_1m00s.m4a          359 KB
+├── 02_音频_320k_1m00s.mp3        2.4 MB
+├── 03_原视频_1m00s.mp4           1.5 MB
+├── 04_节拍_BPM_1m00s.json       3.6 KB
+└── 05_卡点表_BPM140_1m00s.csv   2.8 KB
+```
+
+节拍文件长这样：
+
+```json
+{
+ "bpm": 139.7,
+ "bpm_double": 279.3,
+ "duration": 60.03,
+ "beat_count": 140,
+ "beats": [0.116, 0.534, 0.975, 1.405, 1.834, "..."],
+ "downbeats": [0.116, 1.834, "..."]
+}
+```
+
+之所以同时给 `bpm_double`，是因为单段音频判半拍/双拍本身就有歧义，最终取哪个由剪的人决定。
+
+卡点表直接拖进时间轴就能用：
+
+```csv
+序号,秒,时间码
+1,0.116,00:00.116
+2,0.534,00:00.534
+3,0.975,00:00.975
+```
+
+60.03 秒里 140 拍 → 2.33 拍/秒，和估出来的 139.7 对得上。
+
 ## 限制
 
 - 抖音音轨普遍是 HE-AAC v2 50~64 kbps，320k MP3 只能防止二次损失，不能提升音质。
